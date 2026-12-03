@@ -8,9 +8,11 @@ jobs:
   relay:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "action=$ACTION token-perms=$(curl -s -H "Authorization: Bearer $TOKEN" -o /dev/null -w '%{http_code}' -X POST -d '{"labels":["prt-relay-write"]}' "https://api.github.com/repos/$REPO/issues/$PR/labels")"
-        env:
+      - env:
           ACTION: ${{ github.event.action }}
-          TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
+        run: |
+          echo "action=$ACTION"
+          gh api -X POST "repos/$REPO/issues/$PR/labels" -f 'labels[]=prt-relay-write' >/dev/null && echo RELAY_LABEL_WRITE=OK || echo RELAY_LABEL_WRITE=FAIL
