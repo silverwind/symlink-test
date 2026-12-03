@@ -1,0 +1,12 @@
+name: prt-target2
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled, closed]
+permissions: {}
+jobs:
+  target2:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "action=$ACTION"
+        env:
+          ACTION: ${{ github.event.action }}

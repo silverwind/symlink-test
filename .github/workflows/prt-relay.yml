@@ -1,0 +1,16 @@
+name: prt-relay
+run-name: ${{ github.event.action }}
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled, closed, review_requested, review_request_removed]
+permissions: {}
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "action=$ACTION token-perms=$(curl -s -H "Authorization: Bearer $TOKEN" -o /dev/null -w '%{http_code}' -X POST -d '{"labels":["prt-relay-write"]}' "https://api.github.com/repos/$REPO/issues/$PR/labels")"
+        env:
+          ACTION: ${{ github.event.action }}
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
