@@ -1,0 +1,22 @@
+name: label-attribution
+on:
+  pull_request:
+    types: [opened]
+permissions:
+  pull-requests: write
+  issues: write
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+          PAYLOAD_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          echo "payload labels: $PAYLOAD_LABELS"
+          echo "current labels: $(gh api "repos/$REPO/issues/$PR/labels" --jq '[.[].name] | join(",")')"
+          gh api -X DELETE "repos/$REPO/issues/$PR/labels/lt-creation" --silent || true
+          gh api -X POST "repos/$REPO/issues/$PR/labels" -f 'labels[]=lt-bot' --silent
+          echo "final labels: $(gh api "repos/$REPO/issues/$PR/labels" --jq '[.[].name] | join(",")')"
