@@ -20,11 +20,7 @@ line 22 edited
 line 23
 line 24
 new insert-inside
-line 29
-line 30
-line 31
-line 33
-line 34
+new delete-inside
 line 35
 inserted above 36
 line 36
