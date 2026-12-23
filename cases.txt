@@ -25,17 +25,13 @@ line 35
 inserted above 36
 new insert-above-single
 line 37
-line 38
+new insert-below-single
 inserted below 38
 line 39
 inserted above 40
-line 40
-line 41
-line 42
+new insert-above-range
 line 43
-line 44
-line 45
-line 46
+new insert-below-range
 inserted below 46
 line 47
 new untouched
