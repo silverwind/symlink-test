@@ -6,39 +6,57 @@ jobs:
   source:
     runs-on: ubuntu-latest
     outputs:
-      bad: ${{ steps.make.outputs.bad }}
       big: ${{ steps.make.outputs.big }}
+      large: ${{ steps.more.outputs.large }}
     steps:
       - id: make
         run: |
-          echo 'bad={' >> "$GITHUB_OUTPUT"
           { printf 'big='; head -c 300000 /dev/zero | tr '\0' 'x'; echo; } >> "$GITHUB_OUTPUT"
-  plain-skip:
-    needs: source
-    if: needs.source.outputs.bad == 'other'
+  over:
+    runs-on: ubuntu-latest
+    outputs:
+      large: ${{ steps.make.outputs.large }}
+    steps:
+      - id: make
+        run: |
+          { printf 'large='; head -c 700000 /dev/zero | tr '\0' 'x'; echo; } >> "$GITHUB_OUTPUT"
+  reads-over:
+    needs: over
+    if: contains(needs.over.outputs.large, 'x')
     runs-on: ubuntu-latest
     steps: [{run: echo}]
-  bad-json:
-    needs: source
-    if: fromJSON(needs.source.outputs.bad).run
-    runs-on: ubuntu-latest
-    steps: [{run: echo}]
-  too-large:
+  size-2:
     needs: source
     if: contains(format('{0}{0}', needs.source.outputs.big), 'x')
     runs-on: ubuntu-latest
     steps: [{run: echo}]
-  no-needs:
-    if: fromJSON(github.event.pull_request.title).run
+  size-4:
+    needs: source
+    if: contains(format('{0}{0}{0}{0}', needs.source.outputs.big), 'x')
     runs-on: ubuntu-latest
     steps: [{run: echo}]
-  after-error:
-    needs: bad-json
+  size-8:
+    needs: source
+    if: contains(format('{0}{0}{0}{0}{0}{0}{0}{0}', needs.source.outputs.big), 'x')
     runs-on: ubuntu-latest
     steps: [{run: echo}]
-  after-error-always:
-    needs: [bad-json, plain-skip]
-    if: always()
+  size-9:
+    needs: source
+    if: contains(format('{0}{0}{0}{0}{0}{0}{0}{0}{0}', needs.source.outputs.big), 'x')
     runs-on: ubuntu-latest
-    steps:
-      - run: echo '${{ needs.bad-json.result }} ${{ needs.plain-skip.result }}'
+    steps: [{run: echo}]
+  size-12:
+    needs: source
+    if: contains(format('{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}', needs.source.outputs.big), 'x')
+    runs-on: ubuntu-latest
+    steps: [{run: echo}]
+  size-18:
+    needs: source
+    if: contains(format('{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}', needs.source.outputs.big), 'x')
+    runs-on: ubuntu-latest
+    steps: [{run: echo}]
+  size-40:
+    needs: source
+    if: contains(format('{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}{0}', needs.source.outputs.big), 'x')
+    runs-on: ubuntu-latest
+    steps: [{run: echo}]
