@@ -13,7 +13,7 @@ code
 new 15
 upper
 new 17
-new 18
+tilde
 new 19
 new 20
 new 21
