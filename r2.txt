@@ -6,8 +6,6 @@ new 5
 first
 new 7
 new 10
-new 11
-new 12
 new 13
 new 14
 new 15
