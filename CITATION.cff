@@ -19,7 +19,6 @@ changed 8
     given-names: Alex
     website: https://github.com/Symbitic
   - family-names: Wiernik
-    given-names: Brenton M.
     website: https://github.com/bwiernik
   - family-names: Stein
     given-names: Gabriel
@@ -39,7 +38,7 @@ identifiers:
 title: citation-js/citation-js
 url: https://github.com/citation-js/citation-js
 version: v0.5.1
-preferred-citation:
+changed 40
   authors:
     - family-names: Willighagen
       given-names: Lars G.
