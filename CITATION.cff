@@ -1,3 +1,5 @@
+# inserted a
+# inserted b
 cff-version: 1.2.0
 message: Please cite the following works when using this software.
 authors:
@@ -5,7 +7,7 @@ authors:
     given-names: Lars
     website: https://github.com/larsgw
   - family-names: Verborgh
-    given-names: Ruben
+changed 8
     website: https://github.com/RubenVerborgh
   - family-names: Willighagen
     given-names: Egon
