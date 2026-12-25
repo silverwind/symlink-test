@@ -1,3 +1,4 @@
+new top
 line 1
 line 2
 line 3
@@ -16,7 +17,7 @@ line 17
 line 18
 line 19
 line 20
-added A
+added A changed
 added B
 added C
 line 21
